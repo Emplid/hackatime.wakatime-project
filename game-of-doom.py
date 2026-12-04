@@ -15,7 +15,20 @@ CHARACTERS = { #all this data is not 100% accurata, and also this is just raw po
     "Wolverine":{"strength": 60, "speed": 70, "durabality":85, "intelligence": 65, "skill":90},
     "Deadpool":{"strength": 65, "speed": 70, "durabality":90, "intelligence": 60, "skill":85},
 }
+def pick_character(Any):
+    while True:
+        name = input(Any)
+        name = name.strip() #removes extra/unnecessary spaces from the left and right  
+        name = name.title() #capitalizes the first letter of the words
+        if name in CHARACTERS:
+            return name
+        else:
+            print("\n bruv, you made a small error, please rechecK and write a valid name or the character might no be in the list T_T")
 
+def survival_chance(Qn):
+    character = CHARACTERS[Qn]
+    score = (character["strength"]*0.4 + character["speed"]*0.1 + character["durabality"]*0.2+ character["intelligence"]*0.3)
+    return (score)
 
 def mainpart():
     while True:
@@ -29,11 +42,11 @@ def mainpart():
             print("You have selected character battle mode")
         elif choice == "3":
             print("Quitting the game.....")
-            exit()
             break
         else:
-            print(" yo!, you made a mistake, please recheck and select the a valid option")
+            print("\n yo!, you made a mistake, please recheck and select the a valid option")
 mainpart()
+
 
 
         
